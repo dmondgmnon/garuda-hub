@@ -6,6 +6,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\RatingController;
 
 // Healthcheck untuk deployment production
 Route::get('/health', fn () => response()->json(['status' => 'ok']));
@@ -27,6 +28,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // 2. Pengguna Terautentikasi (Dasbor)
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/projects/{project}/ratings', [RatingController::class, 'store'])->name('ratings.store');
 
     // Khusus Klien
     Route::middleware('role:klien')->group(function () {

@@ -79,6 +79,7 @@ class ProjectController extends Controller
         // Load relasi client dan bids beserta developer-nya
         $project->load([
             'client',
+            'ratings.user',
             'bids' => function ($query) {
                 // Urutkan pemenang di atas, lalu harga terendah
                 $query->orderByDesc('is_winner')->orderBy('price', 'asc')->with('developer');
