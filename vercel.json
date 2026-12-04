@@ -18,8 +18,10 @@
     ],
     "env": {
         "APP_KEY": "base64:1Z8syrH2FON2hUsnpZRZAHf0Ol4vnuHR/E9Yuk2oOJg=",
+        "APP_URL": "https://garuda-hub-6qiw.vercel.app",
         "APP_ENV": "production",
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
+        "SESSION_SECURE_COOKIE": "true",
         "DB_CONNECTION": "sqlite",
         "DB_DATABASE": "/tmp/database.sqlite",
         "APP_CONFIG_CACHE": "/tmp/config.php",
