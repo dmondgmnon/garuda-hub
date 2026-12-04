@@ -54,6 +54,22 @@ class Project extends Model
     }
 
     /**
+     * Relasi ke semua rating proyek.
+     */
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class, 'project_id');
+    }
+
+    /**
+     * Rata-rata rating proyek.
+     */
+    public function averageRating(): float
+    {
+        return round((float) $this->ratings()->avg('rating'), 1);
+    }
+
+    /**
      * Cek apakah proyek masih terbuka untuk penawaran.
      */
     public function isOpen(): bool
