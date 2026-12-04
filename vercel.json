@@ -19,7 +19,9 @@
     "env": {
         "APP_KEY": "base64:1Z8syrH2FON2hUsnpZRZAHf0Ol4vnuHR/E9Yuk2oOJg=",
         "APP_ENV": "production",
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
+        "DB_CONNECTION": "sqlite",
+        "DB_DATABASE": "/tmp/database.sqlite",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
         "APP_PACKAGES_CACHE": "/tmp/packages.php",
