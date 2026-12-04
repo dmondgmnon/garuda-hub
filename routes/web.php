@@ -7,6 +7,9 @@ use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
 
+// Healthcheck untuk deployment production
+Route::get('/health', fn () => response()->json(['status' => 'ok']));
+
 // 1. Publik / Tamu
 Route::get('/', [ProjectController::class, 'index'])->name('home');
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
