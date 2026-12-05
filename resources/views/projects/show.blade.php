@@ -133,4 +133,46 @@
         </table>
     @endif
 </div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h3>Rating & Ulasan Proyek ({{ $project->ratings->count() }})</h3>
+    @if($project->ratings->count() > 0)
+        <p style="margin-bottom: 1rem;">
+            Rata-rata Rating: <strong>{{ number_format($project->ratings->avg('rating'), 1) }} / 5</strong>
+        </p>
+        @foreach($project->ratings as $rating)
+            <div style="border-top: 1px solid #e5e7eb; padding: 0.75rem 0;">
+                <strong>{{ $rating->user->name }}</strong>
+                <span class="badge" style="margin-left: 0.5rem;">{{ $rating->rating }} / 5 ★</span>
+                <span class="muted" style="font-size: 0.8rem; margin-left: 0.5rem;">{{ $rating->created_at->format('d/m/Y') }}</span>
+                @if($rating->review)
+                    <p style="margin-top: 0.35rem; white-space: pre-line;">{{ $rating->review }}</p>
+                @endif
+            </div>
+        @endforeach
+    @else
+        <p class="muted">Belum ada rating untuk proyek ini.</p>
+    @endif
+
+    @auth
+        <form method="POST" action="{{ route('ratings.store', $project) }}" style="margin-top: 1.25rem; border-top: 1px solid #e5e7eb; padding-top: 1rem;">
+            @csrf
+            <div style="margin-bottom: 0.75rem;">
+                <label for="rating"><strong>Beri Rating (1-5):</strong></label>
+                <select name="rating" id="rating" required style="margin-left: 0.5rem; padding: 0.35rem;">
+                    <option value="5">5 - Sangat Baik</option>
+                    <option value="4">4 - Baik</option>
+                    <option value="3">3 - Cukup</option>
+                    <option value="2">2 - Kurang</option>
+                    <option value="1">1 - Buruk</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+                <label for="review"><strong>Ulasan (opsional):</strong></label>
+                <textarea name="review" id="review" rows="3" maxlength="1000" placeholder="Tulis ulasan Anda..." style="width: 100%; margin-top: 0.35rem; padding: 0.5rem;"></textarea>
+            </div>
+            <button type="submit">Kirim Rating</button>
+        </form>
+    @endauth
+</div>
 @endsection
